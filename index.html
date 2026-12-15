@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuoteCraft — 무료 견적서·인보이스 생성기와 실무 가이드</title>
+  <meta name="description" content="프리랜서·1인 사업자를 위한 무료 견적서·인보이스 생성기 QuoteCraft. 한국어 견적서와 영문 인보이스를 A4 PDF로 만들고, 견적서 작성·해외 결제·세금·계약 정산 가이드를 확인하세요.">
+  <link rel="canonical" href="https://id7004e.github.io/">
+  <meta name="theme-color" content="#1f3a5f">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="QuoteCraft — 무료 견적서·인보이스 생성기">
+  <meta property="og:description" content="한·영 견적서·인보이스를 브라우저에서 무료로. 회원가입·서버 없이 A4 PDF로 저장.">
+  <meta property="og:url" content="https://id7004e.github.io/">
+  <meta property="og:site_name" content="QuoteCraft">
+  <meta name="twitter:card" content="summary">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5422876102529262" crossorigin="anonymous"></script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f3a5f'/%3E%3Cpath d='M20 15h24v34l-6-4-6 4-6-4-6 4z' fill='%23ffffff'/%3E%3Cpath d='M26 25h12M26 31h12M26 37h8' stroke='%231f3a5f' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --navy:#1f3a5f; --navy-deep:#162d4a; --navy-soft:#e8eef6; --accent:#b87333;
+      --ink:#1b2430; --muted:#6b7787; --line:#dde3ea; --bg:#f7f9fc;
+      --font:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:var(--font); color:var(--ink); background:var(--bg); line-height:1.7; -webkit-font-smoothing:antialiased; }
+    a { color:var(--navy); }
+    .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
+    header.top { background:#fff; border-bottom:1px solid var(--line); }
+    header.top .wrap { display:flex; align-items:center; gap:12px; padding:12px 20px; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:inherit; margin-right:auto; }
+    .mark { width:34px; height:34px; border-radius:9px; background:var(--navy); color:#fff; display:grid; place-items:center; font-weight:800; }
+    .brand b { font-size:16px; letter-spacing:-0.02em; }
+    .brand span.small { display:block; font-size:11px; color:var(--muted); font-weight:400; }
+    nav.links { display:flex; gap:4px; flex-wrap:wrap; font-size:13px; font-weight:600; }
+    nav.links a { padding:6px 10px; border-radius:8px; text-decoration:none; color:#3a4757; }
+    nav.links a:hover { background:var(--navy-soft); color:var(--navy); }
+    .hero { padding:44px 0 8px; }
+    h1 { font-size:31px; line-height:1.25; letter-spacing:-0.025em; margin:0 0 12px; color:var(--navy-deep); }
+    .hero p.lede { font-size:16px; color:#45505f; margin:0 0 20px; max-width:640px; }
+    .btn { display:inline-flex; align-items:center; gap:8px; background:var(--navy); color:#fff; text-decoration:none; font-weight:700; font-size:15px; padding:12px 20px; border-radius:10px; }
+    .btn:hover { background:var(--navy-deep); color:#fff; }
+    .btn.ghost { background:#fff; color:var(--navy); border:1px solid var(--line); margin-left:8px; }
+    .btn.ghost:hover { background:#fff; border-color:var(--navy); }
+    h2 { font-size:20px; letter-spacing:-0.02em; color:var(--navy-deep); margin:38px 0 12px; }
+    h2::before { content:""; display:block; width:32px; height:3px; border-radius:2px; background:var(--accent); margin-bottom:10px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; padding:0; margin:0; list-style:none; }
+    .grid a { display:block; height:100%; background:#fff; border:1px solid var(--line); border-radius:12px; padding:15px 16px; text-decoration:none; color:inherit; }
+    .grid a:hover { border-color:var(--navy); box-shadow:0 6px 18px rgba(21,39,63,.08); }
+    .grid strong { display:block; color:var(--navy); font-size:14.5px; margin-bottom:3px; }
+    .grid span { font-size:12.5px; color:var(--muted); line-height:1.55; }
+    table { width:100%; border-collapse:collapse; font-size:13.5px; background:#fff; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+    th,td { padding:9px 12px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
+    thead th { background:#f2f5f9; color:var(--navy); font-size:12.5px; white-space:nowrap; }
+    tbody tr:last-child td { border-bottom:0; }
+    p { font-size:15px; margin:0 0 14px; }
+    ul.plain { font-size:15px; padding-left:20px; }
+    ul.plain li { margin-bottom:6px; }
+    footer { background:#fff; border-top:1px solid var(--line); margin-top:44px; }
+    footer .wrap { padding:22px 20px 30px; font-size:12.5px; color:var(--muted); }
+    footer nav { display:flex; flex-wrap:wrap; gap:4px 14px; margin-bottom:10px; }
+    footer nav a { color:#45505f; text-decoration:none; font-size:12.5px; }
+    footer nav a:hover { color:var(--navy); text-decoration:underline; }
+    @media (max-width:640px) {
+      h1 { font-size:24px; }
+      .hero { padding:28px 0 4px; }
+      .btn { width:100%; justify-content:center; }
+      .btn.ghost { margin:8px 0 0; }
+    }
+    @media print {
+      header.top, footer, nav.links, .btn { display:none !important; }
+      ins.adsbygoogle, .adsbygoogle { display:none !important; }
+      body { background:#fff; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./">
+        <span class="mark" aria-hidden="true">Q</span>
+        <span><b>QuoteCraft</b><span class="small">한·영 견적서 &amp; 인보이스</span></span>
+      </a>
+      <nav class="links" aria-label="주요 메뉴">
+        <a href="/story/quotecraft/">견적서 도구</a>
+        <a href="/story/quotecraft/guides/">가이드</a>
+        <a href="/story/quotecraft/about.html">소개</a>
+        <a href="/story/quotecraft/terms.html">이용약관</a>
+        <a href="/story/quotecraft/privacy.html">개인정보</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>프리랜서를 위한 무료 견적서·인보이스 도구</h1>
+      <p class="lede">한국어 견적서와 영문 인보이스를 입력 즉시 A4 문서로 만들고 PDF로 저장하세요. 회원가입도, 서버도 없습니다. 입력한 상호·계좌·금액은 브라우저 밖으로 나가지 않습니다.</p>
+      <a class="btn" href="/story/quotecraft/">견적서 만들기 →</a>
+      <a class="btn ghost" href="/story/quotecraft/guides/">가이드 읽기</a>
+    </section>
+
+    <h2>무엇을 할 수 있나</h2>
+    <div style="overflow-x:auto;">
+      <table>
+        <caption style="caption-side:top; text-align:left; font-size:12.5px; font-weight:700; color:#6b7787; padding:10px 12px 8px; border-bottom:1px solid #dde3ea; background:#fff;">QuoteCraft 주요 기능</caption>
+        <thead>
+          <tr><th scope="col">기능</th><th scope="col">내용</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>견적서 / 인보이스</td><td>한국어 견적서와 영문 인보이스를 탭으로 전환</td></tr>
+          <tr><td>자동 계산</td><td>수량 × 단가, 부가세(별도·포함·면세), 할인, 총액</td></tr>
+          <tr><td>금액 병기</td><td>일금 …원정 / Amount in words 자동 표기</td></tr>
+          <tr><td>A4 PDF</td><td>인쇄 전용 레이아웃으로 저장(입력 화면은 인쇄되지 않음)</td></tr>
+          <tr><td>내 정보 저장</td><td>상호·사업자번호·계좌를 브라우저에 저장해 재사용</td></tr>
+          <tr><td>비용</td><td>전 기능 무료 · 회원가입 없음 · 서버 저장 없음</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>실무 가이드 4편</h2>
+    <ul class="grid">
+      <li><a href="/story/quotecraft/guides/guide-quote-basics.html"><strong>견적서 작성 기초</strong><span>필수 12항목, 단가 계산식, 수정 요청을 막는 문구.</span></a></li>
+      <li><a href="/story/quotecraft/guides/guide-invoice-global.html"><strong>해외 인보이스</strong><span>Net 30, SWIFT·Wise·PayPal 비교, 영문 메일 템플릿.</span></a></li>
+      <li><a href="/story/quotecraft/guides/guide-freelance-tax-kr.html"><strong>세금 계산</strong><span>3.3% 원천징수와 부가세 10%의 차이, 실수령 역산.</span></a></li>
+      <li><a href="/story/quotecraft/guides/guide-quote-to-contract.html"><strong>계약·잔금 정산</strong><span>계약 필수 조항과 미수금 대응 타임라인.</span></a></li>
+    </ul>
+
+    <h2>이 사이트에 대해</h2>
+    <p>QuoteCraft는 프리랜서·1인 사업자가 견적서 작성에 쓰는 시간을 줄이기 위해 개인이 만든 무료 도구입니다. 사이트 운영 비용은 Google AdSense 광고로 충당하며, 광고와 쿠키 처리 방식은 <a href="/story/quotecraft/privacy.html">개인정보처리방침</a>에 안내하고 있습니다. 세금계산서 발행 기능은 제공하지 않으며, 가이드의 세금·계약 내용은 일반적인 참고 자료입니다.</p>
+    <ul class="plain">
+      <li>문의: <a href="mailto:id7004e@gmail.com">id7004e@gmail.com</a></li>
+      <li>도구: <a href="/story/quotecraft/">https://id7004e.github.io/story/quotecraft/</a></li>
+    </ul>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <nav aria-label="사이트 안내">
+        <a href="/story/quotecraft/">견적서 도구</a>
+        <a href="/story/quotecraft/guides/">가이드</a>
+        <a href="/story/quotecraft/about.html">소개</a>
+        <a href="/story/quotecraft/terms.html">이용약관</a>
+        <a href="/story/quotecraft/privacy.html">개인정보처리방침</a>
+        <a href="mailto:id7004e@gmail.com">문의</a>
+      </nav>
+      <p style="font-size:12px; margin:0;">© 2026 QuoteCraft · 문의 id7004e@gmail.com · 이 사이트가 만드는 견적서·인보이스는 거래 참고 자료이며, 세금계산서 발행 기능은 없습니다.</p>
+    </div>
+  </footer>
+</body>
+</html>
